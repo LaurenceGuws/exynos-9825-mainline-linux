@@ -2721,10 +2721,10 @@ void __init mm_core_init_early(void)
 				(unsigned long)bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0x8000\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
-				"movk x11, #0x8000, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movz x11, #0x3060\n\t"
+				"movk x11, #0xff58, lsl #16\n\t"
+				"movk x11, #0x3060, lsl #32\n\t"
+				"movk x11, #0xff58, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2747,7 +2747,7 @@ void __init mm_core_init_early(void)
 /*
  * Set up kernel memory allocators
  */
-static bool note10_mm3b8a_outer_stop __initdata = true;
+static bool note10_mm3b8b1_outer_stop __initdata = true;
 
 void __init mm_core_init(void)
 {
@@ -2777,7 +2777,7 @@ void __init mm_core_init(void)
 	kho_memory_init();
 
 	memblock_free_all();
-	if (READ_ONCE(note10_mm3b8a_outer_stop))
+	if (READ_ONCE(note10_mm3b8b1_outer_stop))
 		return;
 
 	mem_init();

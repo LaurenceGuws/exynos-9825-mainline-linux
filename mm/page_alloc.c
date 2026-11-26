@@ -1309,14 +1309,25 @@ static inline void pgalloc_tag_sub_pages(struct alloc_tag *tag, unsigned int nr)
 
 #endif /* CONFIG_MEM_ALLOC_PROFILING */
 
+static bool note10_mm3b8b1_prepare_stop = true;
+
 static __always_inline bool __free_pages_prepare(struct page *page,
 		unsigned int order, fpi_t fpi_flags)
 {
-	int bad = 0;
-	bool skip_kasan_poison = should_skip_kasan_poison(page);
-	bool init = want_init_on_free();
-	bool compound = PageCompound(page);
-	struct folio *folio = page_folio(page);
+	int bad;
+	bool skip_kasan_poison;
+	bool init;
+	bool compound;
+	struct folio *folio;
+
+	if (READ_ONCE(note10_mm3b8b1_prepare_stop))
+		return false;
+
+	bad = 0;
+	skip_kasan_poison = should_skip_kasan_poison(page);
+	init = want_init_on_free();
+	compound = PageCompound(page);
+	folio = page_folio(page);
 
 	if (fpi_flags & FPI_PREPARED)
 		return true;
@@ -1575,19 +1586,14 @@ static void free_one_page(struct zone *zone, struct page *page,
 	__count_vm_events(PGFREE, 1 << order);
 }
 
-static bool note10_mm3b8a_entry_stop = true;
-
 static void __free_pages_ok(struct page *page, unsigned int order,
 			    fpi_t fpi_flags)
 {
-	unsigned long pfn;
-	struct zone *zone;
+	unsigned long pfn = page_to_pfn(page);
+	struct zone *zone = page_zone(page);
 
-	if (READ_ONCE(note10_mm3b8a_entry_stop))
-		return;
-
-	pfn = page_to_pfn(page);
-	zone = page_zone(page);
+	/* Force the exact production values before the preparation stop. */
+	asm volatile("" :: "r" (pfn), "r" (zone) : "memory");
 	if (__free_pages_prepare(page, order, fpi_flags))
 		free_one_page(zone, page, pfn, order, fpi_flags);
 }

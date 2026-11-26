@@ -92,10 +92,10 @@ SYM_CODE_START(primary_entry)
 	 */
 	movz	x9, #0xca2d, lsl #16		// framebuffer row 512
 	mov	x10, x9
-	movz	x11, #0x00ff
-	movk	x11, #0xffff, lsl #16
-	movk	x11, #0x00ff, lsl #32
-	movk	x11, #0xffff, lsl #48		// two ARGB8888 magenta pixels
+	movz	x11, #0x1078
+	movk	x11, #0xff58, lsl #16
+	movk	x11, #0x1078, lsl #32
+	movk	x11, #0xff58, lsl #48		// muted ARGB8888 0xff581078
 	movz	x12, #0x000b, lsl #16
 	movk	x12, #0x4000			// 1440 * 4 * 128 bytes
 	add	x12, x9, x12
@@ -127,10 +127,10 @@ SYM_CODE_START(primary_entry)
 	movz	x9, #0xca32, lsl #16		// framebuffer row 576
 	movk	x9, #0xa000
 	mov	x10, x9
-	movz	x11, #0xffff
-	movk	x11, #0xff00, lsl #16
-	movk	x11, #0xffff, lsl #32
-	movk	x11, #0xff00, lsl #48		// two ARGB8888 cyan pixels
+	movz	x11, #0x5078
+	movk	x11, #0xff10, lsl #16
+	movk	x11, #0x5078, lsl #32
+	movk	x11, #0xff10, lsl #48		// muted ARGB8888 0xff105078
 	movz	x12, #0x0005, lsl #16
 	movk	x12, #0xa000			// 1440 * 4 * 64 bytes
 	add	x12, x9, x12
@@ -167,10 +167,10 @@ SYM_CODE_START(primary_entry)
 	movz	x9, #0xca35, lsl #16		// framebuffer row 608
 	movk	x9, #0x7000
 	mov	x10, x9
-	movz	x11, #0xff00
-	movk	x11, #0xffff, lsl #16
-	movk	x11, #0xff00, lsl #32
-	movk	x11, #0xffff, lsl #48		// two ARGB8888 yellow pixels
+	movz	x11, #0x5060
+	movk	x11, #0xff58, lsl #16
+	movk	x11, #0x5060, lsl #32
+	movk	x11, #0xff58, lsl #48		// muted ARGB8888 0xff585060
 	movz	x12, #0x0002, lsl #16
 	movk	x12, #0xd000			// 1440 * 4 * 32 bytes
 	add	x12, x9, x12
@@ -212,10 +212,10 @@ SYM_CODE_START(primary_entry)
 	movz	x9, #0xca35, lsl #16
 	movk	x9, #0x7000
 	mov	x10, x9
-	movz	x11, #0xff00
-	movk	x11, #0xff00, lsl #16
-	movk	x11, #0xff00, lsl #32
-	movk	x11, #0xff00, lsl #48		// two ARGB8888 green pixels
+	movz	x11, #0x5060
+	movk	x11, #0xff10, lsl #16
+	movk	x11, #0x5060, lsl #32
+	movk	x11, #0xff10, lsl #48		// muted ARGB8888 0xff105060
 	movz	x12, #0x0002, lsl #16
 	movk	x12, #0xd000
 	add	x12, x9, x12
@@ -260,8 +260,8 @@ SYM_CODE_START(primary_entry)
 	movz	x9, #0xca38, lsl #16		// framebuffer row 640
 	movk	x9, #0x4000
 	mov	x10, x9
-	movz	x11, #0xffff, lsl #16
-	movk	x11, #0xffff, lsl #48		// two ARGB8888 red pixels
+	movz	x11, #0xff00, lsl #16
+	movk	x11, #0xff00, lsl #48		// muted ARGB8888 0xff000000
 	movz	x12, #0x0002, lsl #16
 	movk	x12, #0xd000			// 1440 * 4 * 32 bytes
 	add	x12, x9, x12
@@ -299,7 +299,7 @@ SYM_CODE_START(primary_entry)
 	movz	x9, #0xca38, lsl #16
 	movk	x9, #0x4000
 	mov	x10, x9
-	mov	x11, #-1				// two ARGB8888 white pixels
+	mov x11, #0xff00007fff00007f				// muted ARGB8888 0xff00007f
 	movz	x12, #0x0002, lsl #16
 	movk	x12, #0xd000
 	add	x12, x9, x12
@@ -420,10 +420,10 @@ SYM_FUNC_START_LOCAL(__primary_switched)
 	movz	x9, #0xca3b, lsl #16
 	movk	x9, #0x1000
 	mov	x10, x9
-	movz	x11, #0xff00
-	movk	x11, #0xff80, lsl #16
-	movk	x11, #0xff00, lsl #32
-	movk	x11, #0xff80, lsl #48		// two ARGB8888 lime pixels
+	movz	x11, #0x5060
+	movk	x11, #0xff34, lsl #16
+	movk	x11, #0x5060, lsl #32
+	movk	x11, #0xff34, lsl #48		// muted ARGB8888 0xff345060
 	movz	x12, #0x0002, lsl #16
 	movk	x12, #0xd000
 	add	x12, x9, x12
@@ -456,10 +456,10 @@ SYM_FUNC_START_LOCAL(__primary_switched)
 	movz	x9, #0xca3b, lsl #16
 	movk	x9, #0x1000
 	mov	x10, x9
-	movz	x11, #0xa000
-	movk	x11, #0xffff, lsl #16
-	movk	x11, #0xa000, lsl #32
-	movk	x11, #0xffff, lsl #48		// two ARGB8888 amber pixels
+	movz	x11, #0x3860
+	movk	x11, #0xff58, lsl #16
+	movk	x11, #0x3860, lsl #32
+	movk	x11, #0xff58, lsl #48		// muted ARGB8888 0xff583860
 	movz	x12, #0x0002, lsl #16
 	movk	x12, #0xd000
 	add	x12, x9, x12
@@ -493,10 +493,10 @@ SYM_FUNC_START_LOCAL(__primary_switched)
 	movz	x9, #0xca3b, lsl #16
 	movk	x9, #0x1000
 	mov	x10, x9
-	movz	x11, #0x80ff
-	movk	x11, #0xff00, lsl #16
-	movk	x11, #0x80ff, lsl #32
-	movk	x11, #0xff00, lsl #48		// two ARGB8888 blue pixels
+	movz	x11, #0x3078
+	movk	x11, #0xff10, lsl #16
+	movk	x11, #0x3078, lsl #32
+	movk	x11, #0xff10, lsl #48		// muted ARGB8888 0xff103078
 	movz	x12, #0x0002, lsl #16
 	movk	x12, #0xd000
 	add	x12, x9, x12
@@ -545,7 +545,7 @@ SYM_FUNC_START_LOCAL(__primary_switched)
 	movz	x9, #0xca3b, lsl #16
 	movk	x9, #0x1000
 	mov	x10, x9
-	mov	x11, #-1				// two ARGB8888 white pixels
+	mov x11, #0xff00007fff00007f				// muted ARGB8888 0xff00007f
 	movz	x12, #0x0002, lsl #16
 	movk	x12, #0xd000
 	add	x12, x9, x12
@@ -798,10 +798,10 @@ SYM_FUNC_START(__enable_mmu)
 	movz	x9, #0xca3b, lsl #16
 	movk	x9, #0x1000
 	mov	x10, x9
-	movz	x11, #0xff00
-	movk	x11, #0xffff, lsl #16
-	movk	x11, #0xff00, lsl #32
-	movk	x11, #0xffff, lsl #48		// two ARGB8888 yellow pixels
+	movz	x11, #0x5060
+	movk	x11, #0xff58, lsl #16
+	movk	x11, #0x5060, lsl #32
+	movk	x11, #0xff58, lsl #48		// muted ARGB8888 0xff585060
 	movz	x12, #0x0002, lsl #16
 	movk	x12, #0xd000
 	add	x12, x9, x12
@@ -833,8 +833,8 @@ SYM_FUNC_START(__enable_mmu)
 	movz	x9, #0xca3b, lsl #16
 	movk	x9, #0x1000
 	mov	x10, x9
-	movz	x11, #0xffff, lsl #16
-	movk	x11, #0xffff, lsl #48		// two ARGB8888 red pixels
+	movz	x11, #0xff00, lsl #16
+	movk	x11, #0xff00, lsl #48		// muted ARGB8888 0xff000000
 	movz	x12, #0x0002, lsl #16
 	movk	x12, #0xd000
 	add	x12, x9, x12
@@ -900,10 +900,10 @@ SYM_FUNC_START_LOCAL(__primary_switch)
 	movz	x9, #0xca3b, lsl #16
 	movk	x9, #0x1000
 	mov	x10, x9
-	movz	x11, #0x00ff
-	movk	x11, #0xff00, lsl #16
-	movk	x11, #0x00ff, lsl #32
-	movk	x11, #0xff00, lsl #48		// two ARGB8888 blue pixels
+	movz	x11, #0x1078
+	movk	x11, #0xff10, lsl #16
+	movk	x11, #0x1078, lsl #32
+	movk	x11, #0xff10, lsl #48		// muted ARGB8888 0xff101078
 	movz	x12, #0x0002, lsl #16
 	movk	x12, #0xd000
 	add	x12, x9, x12
@@ -937,10 +937,10 @@ SYM_FUNC_START_LOCAL(__primary_switch)
 	movz	x9, #0xca3b, lsl #16
 	movk	x9, #0x1000
 	mov	x10, x9
-	movz	x11, #0x8000
-	movk	x11, #0xffff, lsl #16
-	movk	x11, #0x8000, lsl #32
-	movk	x11, #0xffff, lsl #48		// two ARGB8888 orange pixels
+	movz	x11, #0x3060
+	movk	x11, #0xff58, lsl #16
+	movk	x11, #0x3060, lsl #32
+	movk	x11, #0xff58, lsl #48		// muted ARGB8888 0xff583060
 	movz	x12, #0x0002, lsl #16
 	movk	x12, #0xd000
 	add	x12, x9, x12
@@ -976,10 +976,10 @@ SYM_FUNC_START_LOCAL(__primary_switch)
 	movz	x9, #0xca3b, lsl #16
 	movk	x9, #0x1000
 	mov	x10, x9
-	movz	x11, #0x00ff
-	movk	x11, #0xff80, lsl #16
-	movk	x11, #0x00ff, lsl #32
-	movk	x11, #0xff80, lsl #48		// two ARGB8888 violet pixels
+	movz	x11, #0x1078
+	movk	x11, #0xff34, lsl #16
+	movk	x11, #0x1078, lsl #32
+	movk	x11, #0xff34, lsl #48		// muted ARGB8888 0xff341078
 	movz	x12, #0x0002, lsl #16
 	movk	x12, #0xd000
 	add	x12, x9, x12
@@ -1011,10 +1011,10 @@ SYM_FUNC_START_LOCAL(__primary_switch)
 	movz	x9, #0xca3b, lsl #16
 	movk	x9, #0x1000
 	mov	x10, x9
-	movz	x11, #0xffff
-	movk	x11, #0xff00, lsl #16
-	movk	x11, #0xffff, lsl #32
-	movk	x11, #0xff00, lsl #48		// two ARGB8888 cyan pixels
+	movz	x11, #0x5078
+	movk	x11, #0xff10, lsl #16
+	movk	x11, #0x5078, lsl #32
+	movk	x11, #0xff10, lsl #48		// muted ARGB8888 0xff105078
 	movz	x12, #0x0002, lsl #16
 	movk	x12, #0xd000
 	add	x12, x9, x12

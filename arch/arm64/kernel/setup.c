@@ -232,10 +232,10 @@ static void __init request_standard_resources(void)
 		register unsigned long bridge_reg asm("x9") = (unsigned long)bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0x8000\n\t"
-			"movk x11, #0xffff, lsl #16\n\t"
-			"movk x11, #0x8000, lsl #32\n\t"
-			"movk x11, #0xffff, lsl #48\n\t"
+			"movz x11, #0x3060\n\t"
+			"movk x11, #0xff58, lsl #16\n\t"
+			"movk x11, #0x3060, lsl #32\n\t"
+			"movk x11, #0xff58, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -348,10 +348,10 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 	asm volatile("movz x9, #0xca3b, lsl #16\n\t"
 		"movk x9, #0x1000\n\t"
 		"mov x10, x9\n\t"
-		"movz x11, #0x00ff\n\t"
-		"movk x11, #0xff00, lsl #16\n\t"
-		"movk x11, #0x00ff, lsl #32\n\t"
-		"movk x11, #0xff00, lsl #48\n\t"
+		"movz x11, #0x1078\n\t"
+		"movk x11, #0xff10, lsl #16\n\t"
+		"movk x11, #0x1078, lsl #32\n\t"
+		"movk x11, #0xff10, lsl #48\n\t"
 		"movz x12, #0x0002, lsl #16\n\t"
 		"movk x12, #0xd000\n\t"
 		"add x12, x9, x12\n\t"
@@ -397,10 +397,10 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 		register unsigned long bridge_reg asm("x9") = (unsigned long)bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0xff00\n\t"
-			"movk x11, #0xffff, lsl #16\n\t"
-			"movk x11, #0xff00, lsl #32\n\t"
-			"movk x11, #0xffff, lsl #48\n\t"
+			"movz x11, #0x5060\n\t"
+			"movk x11, #0xff58, lsl #16\n\t"
+			"movk x11, #0x5060, lsl #32\n\t"
+			"movk x11, #0xff58, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -429,8 +429,8 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 		register unsigned long bridge_reg asm("x9") = (unsigned long)bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0xffff, lsl #16\n\t"
-			"movk x11, #0xffff, lsl #48\n\t"
+			"movz x11, #0xff00, lsl #16\n\t"
+			"movk x11, #0xff00, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -464,10 +464,10 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 		register unsigned long bridge_reg asm("x9") = (unsigned long)bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0x00ff\n\t"
-			"movk x11, #0xff80, lsl #16\n\t"
-			"movk x11, #0x00ff, lsl #32\n\t"
-			"movk x11, #0xff80, lsl #48\n\t"
+			"movz x11, #0x1078\n\t"
+			"movk x11, #0xff34, lsl #16\n\t"
+			"movk x11, #0x1078, lsl #32\n\t"
+			"movk x11, #0xff34, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -492,10 +492,10 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 		register unsigned long bridge_reg asm("x9") = (unsigned long)bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0xffff\n\t"
-			"movk x11, #0xff00, lsl #16\n\t"
-			"movk x11, #0xffff, lsl #32\n\t"
-			"movk x11, #0xff00, lsl #48\n\t"
+			"movz x11, #0x5078\n\t"
+			"movk x11, #0xff10, lsl #16\n\t"
+			"movk x11, #0x5078, lsl #32\n\t"
+			"movk x11, #0xff10, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -524,10 +524,10 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 		register unsigned long bridge_reg asm("x9") = (unsigned long)bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0xc0c0\n\t"
-			"movk x11, #0xff00, lsl #16\n\t"
-			"movk x11, #0xc0c0, lsl #32\n\t"
-			"movk x11, #0xff00, lsl #48\n\t"
+			"movz x11, #0x4072\n\t"
+			"movk x11, #0xff10, lsl #16\n\t"
+			"movk x11, #0x4072, lsl #32\n\t"
+			"movk x11, #0xff10, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -553,10 +553,10 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 		register unsigned long bridge_reg asm("x9") = (unsigned long)bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0x4040\n\t"
-			"movk x11, #0xffff, lsl #16\n\t"
-			"movk x11, #0x4040, lsl #32\n\t"
-			"movk x11, #0xffff, lsl #48\n\t"
+			"movz x11, #0x2066\n\t"
+			"movk x11, #0xff58, lsl #16\n\t"
+			"movk x11, #0x2066, lsl #32\n\t"
+			"movk x11, #0xff58, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -591,10 +591,10 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 		register unsigned long bridge_reg asm("x9") = (unsigned long)bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0xc0ff\n\t"
-			"movk x11, #0xff40, lsl #16\n\t"
-			"movk x11, #0xc0ff, lsl #32\n\t"
-			"movk x11, #0xff40, lsl #48\n\t"
+			"movz x11, #0x4078\n\t"
+			"movk x11, #0xff22, lsl #16\n\t"
+			"movk x11, #0x4078, lsl #32\n\t"
+			"movk x11, #0xff22, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -621,10 +621,10 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 			register unsigned long bridge_reg asm("x9") = (unsigned long)bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xff40\n\t"
-				"movk x11, #0xff80, lsl #16\n\t"
-				"movk x11, #0xff40, lsl #32\n\t"
-				"movk x11, #0xff80, lsl #48\n\t"
+				"movz x11, #0x5066\n\t"
+				"movk x11, #0xff34, lsl #16\n\t"
+				"movk x11, #0x5066, lsl #32\n\t"
+				"movk x11, #0xff34, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -651,7 +651,7 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 		register unsigned long bridge_reg asm("x9") = (unsigned long)bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movn x11, #0\n\t"
+			"mov x11, #0xff00007fff00007f\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -679,10 +679,10 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 		register unsigned long bridge_reg asm("x9") = (unsigned long)bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0x40c0\n\t"
-			"movk x11, #0xffff, lsl #16\n\t"
-			"movk x11, #0x40c0, lsl #32\n\t"
-			"movk x11, #0xffff, lsl #48\n\t"
+			"movz x11, #0x2072\n\t"
+			"movk x11, #0xff58, lsl #16\n\t"
+			"movk x11, #0x2072, lsl #32\n\t"
+			"movk x11, #0xff58, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -715,10 +715,10 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 				(unsigned long)bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xff00\n\t"
-				"movk x11, #0xff00, lsl #16\n\t"
-				"movk x11, #0xff00, lsl #32\n\t"
-				"movk x11, #0xff00, lsl #48\n\t"
+				"movz x11, #0x5060\n\t"
+				"movk x11, #0xff10, lsl #16\n\t"
+				"movk x11, #0x5060, lsl #32\n\t"
+				"movk x11, #0xff10, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -747,10 +747,10 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 		register unsigned long bridge_reg asm("x9") = (unsigned long)bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0xffff\n\t"
-			"movk x11, #0xff00, lsl #16\n\t"
-			"movk x11, #0xffff, lsl #32\n\t"
-			"movk x11, #0xff00, lsl #48\n\t"
+			"movz x11, #0x5078\n\t"
+			"movk x11, #0xff10, lsl #16\n\t"
+			"movk x11, #0x5078, lsl #32\n\t"
+			"movk x11, #0xff10, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -786,8 +786,8 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 
 		asm volatile("mov x10, %0\n\t"
 			"movz x11, #0x0000\n\t"
-			"movk x11, #0xffff, lsl #16\n\t"
-			"movk x11, #0xffff, lsl #48\n\t"
+			"movk x11, #0xff00, lsl #16\n\t"
+			"movk x11, #0xff00, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -841,10 +841,10 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 		register unsigned long bridge_reg asm("x9") = (unsigned long)bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0xff00\n\t"
-			"movk x11, #0xffff, lsl #16\n\t"
-			"movk x11, #0xff00, lsl #32\n\t"
-			"movk x11, #0xffff, lsl #48\n\t"
+			"movz x11, #0x5060\n\t"
+			"movk x11, #0xff58, lsl #16\n\t"
+			"movk x11, #0x5060, lsl #32\n\t"
+			"movk x11, #0xff58, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -885,10 +885,10 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 		register unsigned long bridge_reg asm("x9") = (unsigned long)bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0x00ff\n\t"
-			"movk x11, #0xff80, lsl #16\n\t"
-			"movk x11, #0x00ff, lsl #32\n\t"
-			"movk x11, #0xff80, lsl #48\n\t"
+			"movz x11, #0x1078\n\t"
+			"movk x11, #0xff34, lsl #16\n\t"
+			"movk x11, #0x1078, lsl #32\n\t"
+			"movk x11, #0xff34, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"

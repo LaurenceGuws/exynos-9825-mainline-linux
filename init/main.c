@@ -991,7 +991,7 @@ void start_kernel(void)
 	char *note10_lb1_pre_log_buf = NULL;
 	void *note10_vfs1_diag_bridge = NULL;
 	void *note10_et1_diag_bridge = NULL;
-	void *note10_mm3b8a_diag_bridge = NULL;
+	void *note10_mm3b8b1_diag_bridge = NULL;
 
 	/*
 	 * Note10 bring-up diagnostic: prove actual start_kernel entry after
@@ -1002,10 +1002,10 @@ void start_kernel(void)
 	asm volatile("movz x9, #0xca3b, lsl #16\n\t"
 		"movk x9, #0x1000\n\t"
 		"mov x10, x9\n\t"
-		"movz x11, #0x4080\n\t"
-		"movk x11, #0xffff, lsl #16\n\t"
-		"movk x11, #0x4080, lsl #32\n\t"
-		"movk x11, #0xffff, lsl #48\n\t"
+		"movz x11, #0x206c\n\t"
+		"movk x11, #0xff58, lsl #16\n\t"
+		"movk x11, #0x206c, lsl #32\n\t"
+		"movk x11, #0xff58, lsl #48\n\t"
 		"movz x12, #0x0002, lsl #16\n\t"
 		"movk x12, #0xd000\n\t"
 		"add x12, x9, x12\n\t"
@@ -1058,10 +1058,10 @@ void start_kernel(void)
 	asm volatile("movz x9, #0xca3b, lsl #16\n\t"
 		"movk x9, #0x1000\n\t"
 		"mov x10, x9\n\t"
-		"movz x11, #0xff00\n\t"
-		"movk x11, #0xff00, lsl #16\n\t"
-		"movk x11, #0xff00, lsl #32\n\t"
-		"movk x11, #0xff00, lsl #48\n\t"
+		"movz x11, #0x5060\n\t"
+		"movk x11, #0xff10, lsl #16\n\t"
+		"movk x11, #0x5060, lsl #32\n\t"
+		"movk x11, #0xff10, lsl #48\n\t"
 		"movz x12, #0x0002, lsl #16\n\t"
 		"movk x12, #0xd000\n\t"
 		"add x12, x9, x12\n\t"
@@ -1123,10 +1123,10 @@ void start_kernel(void)
 				(unsigned long)bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0x00ff\n\t"
-				"movk x11, #0xff00, lsl #16\n\t"
-				"movk x11, #0x00ff, lsl #32\n\t"
-				"movk x11, #0xff00, lsl #48\n\t"
+				"movz x11, #0x1078\n\t"
+				"movk x11, #0xff10, lsl #16\n\t"
+				"movk x11, #0x1078, lsl #32\n\t"
+				"movk x11, #0xff10, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1165,10 +1165,10 @@ void start_kernel(void)
 				(unsigned long)bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xffff\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
-				"movk x11, #0xffff, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movz x11, #0x007f\n\t"
+				"movk x11, #0xff00, lsl #16\n\t"
+				"movk x11, #0x007f, lsl #32\n\t"
+				"movk x11, #0xff00, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1218,10 +1218,10 @@ void start_kernel(void)
 				(unsigned long)bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xff00\n\t"
-				"movk x11, #0xff00, lsl #16\n\t"
-				"movk x11, #0xff00, lsl #32\n\t"
-				"movk x11, #0xff00, lsl #48\n\t"
+				"movz x11, #0x5060\n\t"
+				"movk x11, #0xff10, lsl #16\n\t"
+				"movk x11, #0x5060, lsl #32\n\t"
+				"movk x11, #0xff10, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1256,10 +1256,10 @@ void start_kernel(void)
 				(unsigned long)bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0x00ff\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
-				"movk x11, #0x00ff, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movz x11, #0x1078\n\t"
+				"movk x11, #0xff58, lsl #16\n\t"
+				"movk x11, #0x1078, lsl #32\n\t"
+				"movk x11, #0xff58, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1308,10 +1308,10 @@ void start_kernel(void)
 				(unsigned long)bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xd700\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
-				"movk x11, #0xd700, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movz x11, #0x4560\n\t"
+				"movk x11, #0xff58, lsl #16\n\t"
+				"movk x11, #0x4560, lsl #32\n\t"
+				"movk x11, #0xff58, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1364,10 +1364,10 @@ void start_kernel(void)
 				(unsigned long)bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xe0d0\n\t"
-				"movk x11, #0xff40, lsl #16\n\t"
-				"movk x11, #0xe0d0, lsl #32\n\t"
-				"movk x11, #0xff40, lsl #48\n\t"
+				"movz x11, #0x4873\n\t"
+				"movk x11, #0xff22, lsl #16\n\t"
+				"movk x11, #0x4873, lsl #32\n\t"
+				"movk x11, #0xff22, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1412,10 +1412,10 @@ command_line_success:
 				(unsigned long)note10_n1_diag_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0x00ff\n\t"
-				"movk x11, #0xff80, lsl #16\n\t"
-				"movk x11, #0x00ff, lsl #32\n\t"
-				"movk x11, #0xff80, lsl #48\n\t"
+				"movz x11, #0x1078\n\t"
+				"movk x11, #0xff34, lsl #16\n\t"
+				"movk x11, #0x1078, lsl #32\n\t"
+				"movk x11, #0xff34, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1438,10 +1438,10 @@ command_line_success:
 				(unsigned long)note10_n1_diag_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0x00ff\n\t"
-				"movk x11, #0xff00, lsl #16\n\t"
-				"movk x11, #0x00ff, lsl #32\n\t"
-				"movk x11, #0xff00, lsl #48\n\t"
+				"movz x11, #0x1078\n\t"
+				"movk x11, #0xff10, lsl #16\n\t"
+				"movk x11, #0x1078, lsl #32\n\t"
+				"movk x11, #0xff10, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1464,10 +1464,10 @@ command_line_success:
 				(unsigned long)note10_n1_diag_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xff00\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
-				"movk x11, #0xff00, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movz x11, #0x5060\n\t"
+				"movk x11, #0xff58, lsl #16\n\t"
+				"movk x11, #0x5060, lsl #32\n\t"
+				"movk x11, #0xff58, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1497,10 +1497,10 @@ command_line_success:
 				(unsigned long)note10_n1_diag_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xff00\n\t"
-				"movk x11, #0xff7f, lsl #16\n\t"
-				"movk x11, #0xff00, lsl #32\n\t"
-				"movk x11, #0xff7f, lsl #48\n\t"
+				"movz x11, #0x5060\n\t"
+				"movk x11, #0xff33, lsl #16\n\t"
+				"movk x11, #0x5060, lsl #32\n\t"
+				"movk x11, #0xff33, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1526,10 +1526,10 @@ command_line_success:
 				(unsigned long)fresh_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0x7f50\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
-				"movk x11, #0x7f50, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movz x11, #0x2f67\n\t"
+				"movk x11, #0xff58, lsl #16\n\t"
+				"movk x11, #0x2f67, lsl #32\n\t"
+				"movk x11, #0xff58, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1578,9 +1578,9 @@ nr_cpu_ids_success:
 
 			asm volatile("mov x10, %0\n\t"
 				"movz x11, #0x0000\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
+				"movk x11, #0xff00, lsl #16\n\t"
 				"movk x11, #0x0000, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movk x11, #0xff00, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1630,10 +1630,10 @@ nr_cpu_ids_success:
 				(unsigned long)fresh_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xff00\n\t"
-				"movk x11, #0xff00, lsl #16\n\t"
-				"movk x11, #0xff00, lsl #32\n\t"
-				"movk x11, #0xff00, lsl #48\n\t"
+				"movz x11, #0x5060\n\t"
+				"movk x11, #0xff10, lsl #16\n\t"
+				"movk x11, #0x5060, lsl #32\n\t"
+				"movk x11, #0xff10, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1679,10 +1679,10 @@ per_cpu_areas_success:
 				(unsigned long)note10_p2_diag_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0x00ff\n\t"
-				"movk x11, #0xff00, lsl #16\n\t"
-				"movk x11, #0x00ff, lsl #32\n\t"
-				"movk x11, #0xff00, lsl #48\n\t"
+				"movz x11, #0x1078\n\t"
+				"movk x11, #0xff10, lsl #16\n\t"
+				"movk x11, #0x1078, lsl #32\n\t"
+				"movk x11, #0xff10, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1712,7 +1712,7 @@ per_cpu_areas_success:
 				(unsigned long)fresh_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"mov x11, #-1\n\t"
+				"mov x11, #0xff00007fff00007f\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1756,9 +1756,9 @@ smp_prepare_boot_cpu_success:
 
 			asm volatile("mov x10, %0\n\t"
 				"movz x11, #0x0000\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
+				"movk x11, #0xff00, lsl #16\n\t"
 				"movk x11, #0x0000, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movk x11, #0xff00, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1794,10 +1794,10 @@ smp_prepare_boot_cpu_success:
 				(unsigned long)fresh_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xffff\n\t"
-				"movk x11, #0xff00, lsl #16\n\t"
-				"movk x11, #0xffff, lsl #32\n\t"
-				"movk x11, #0xff00, lsl #48\n\t"
+				"movz x11, #0x5078\n\t"
+				"movk x11, #0xff10, lsl #16\n\t"
+				"movk x11, #0x5078, lsl #32\n\t"
+				"movk x11, #0xff10, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1843,10 +1843,10 @@ early_numa_node_init_success:
 				(unsigned long)note10_nh2_diag_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xff00\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
-				"movk x11, #0xff00, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movz x11, #0x5060\n\t"
+				"movk x11, #0xff58, lsl #16\n\t"
+				"movk x11, #0x5060, lsl #32\n\t"
+				"movk x11, #0xff58, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1886,10 +1886,10 @@ early_numa_node_init_success:
 				(unsigned long)fresh_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0x00ff\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
-				"movk x11, #0x00ff, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movz x11, #0x1078\n\t"
+				"movk x11, #0xff58, lsl #16\n\t"
+				"movk x11, #0x1078, lsl #32\n\t"
+				"movk x11, #0xff58, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -1925,10 +1925,10 @@ boot_cpu_hotplug_init_success:
 			(unsigned long)note10_cl1_diag_bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0x7f50\n\t"
-			"movk x11, #0xffff, lsl #16\n\t"
-			"movk x11, #0x7f50, lsl #32\n\t"
-			"movk x11, #0xffff, lsl #48\n\t"
+			"movz x11, #0x2f67\n\t"
+			"movk x11, #0xff58, lsl #16\n\t"
+			"movk x11, #0x2f67, lsl #32\n\t"
+			"movk x11, #0xff58, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -1962,9 +1962,9 @@ boot_cpu_hotplug_init_success:
 
 			asm volatile("mov x10, %0\n\t"
 				"movz x11, #0x0000\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
+				"movk x11, #0xff00, lsl #16\n\t"
 				"movk x11, #0x0000, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movk x11, #0xff00, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2000,10 +2000,10 @@ boot_cpu_hotplug_init_success:
 				(unsigned long)fresh_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xff00\n\t"
-				"movk x11, #0xff00, lsl #16\n\t"
-				"movk x11, #0xff00, lsl #32\n\t"
-				"movk x11, #0xff00, lsl #48\n\t"
+				"movz x11, #0x5060\n\t"
+				"movk x11, #0xff10, lsl #16\n\t"
+				"movk x11, #0x5060, lsl #32\n\t"
+				"movk x11, #0xff10, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2051,10 +2051,10 @@ command_line_log_earlyparam_success:
 				(unsigned long)note10_kp1_diag_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0x00ff\n\t"
-				"movk x11, #0xff00, lsl #16\n\t"
-				"movk x11, #0x00ff, lsl #32\n\t"
-				"movk x11, #0xff00, lsl #48\n\t"
+				"movz x11, #0x1078\n\t"
+				"movk x11, #0xff10, lsl #16\n\t"
+				"movk x11, #0x1078, lsl #32\n\t"
+				"movk x11, #0xff10, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2120,10 +2120,10 @@ command_line_log_earlyparam_success:
 			(unsigned long)note10_kp1_diag_bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0x7f50\n\t"
-			"movk x11, #0xffff, lsl #16\n\t"
-			"movk x11, #0x7f50, lsl #32\n\t"
-			"movk x11, #0xffff, lsl #48\n\t"
+			"movz x11, #0x2f67\n\t"
+			"movk x11, #0xff58, lsl #16\n\t"
+			"movk x11, #0x2f67, lsl #32\n\t"
+			"movk x11, #0xff58, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -2168,7 +2168,7 @@ command_line_log_earlyparam_success:
 				(unsigned long)fresh_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"mov x11, #-1\n\t"
+				"mov x11, #0xff00007fff00007f\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2233,9 +2233,9 @@ booting_kernel_parse_success:
 
 			asm volatile("mov x10, %0\n\t"
 				"movz x11, #0x0000\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
+				"movk x11, #0xff00, lsl #16\n\t"
 				"movk x11, #0x0000, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movk x11, #0xff00, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2275,10 +2275,10 @@ booting_kernel_parse_success:
 				(unsigned long)fresh_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xffff\n\t"
-				"movk x11, #0xff00, lsl #16\n\t"
-				"movk x11, #0xffff, lsl #32\n\t"
-				"movk x11, #0xff00, lsl #48\n\t"
+				"movz x11, #0x5078\n\t"
+				"movk x11, #0xff10, lsl #16\n\t"
+				"movk x11, #0x5078, lsl #32\n\t"
+				"movk x11, #0xff10, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2300,10 +2300,10 @@ booting_kernel_parse_success:
 				(unsigned long)fresh_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xff00\n\t"
-				"movk x11, #0xff00, lsl #16\n\t"
-				"movk x11, #0xff00, lsl #32\n\t"
-				"movk x11, #0xff00, lsl #48\n\t"
+				"movz x11, #0x5060\n\t"
+				"movk x11, #0xff10, lsl #16\n\t"
+				"movk x11, #0x5060, lsl #32\n\t"
+				"movk x11, #0xff10, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2325,10 +2325,10 @@ booting_kernel_parse_success:
 				(unsigned long)fresh_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0x00ff\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
-				"movk x11, #0x00ff, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movz x11, #0x1078\n\t"
+				"movk x11, #0xff58, lsl #16\n\t"
+				"movk x11, #0x1078, lsl #32\n\t"
+				"movk x11, #0xff58, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2391,7 +2391,7 @@ early_random_init_success:
 				(unsigned long)note10_lb1_diag_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"mov x11, #-1\n\t"
+				"mov x11, #0xff00007fff00007f\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2414,10 +2414,10 @@ log_buffer_pre_fail:
 				(unsigned long)note10_lb1_diag_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xff00\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
-				"movk x11, #0xff00, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movz x11, #0x5060\n\t"
+				"movk x11, #0xff58, lsl #16\n\t"
+				"movk x11, #0x5060, lsl #32\n\t"
+				"movk x11, #0xff58, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2455,9 +2455,9 @@ log_buffer_target:
 
 			asm volatile("mov x10, %0\n\t"
 				"movz x11, #0x0000\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
+				"movk x11, #0xff00, lsl #16\n\t"
 				"movk x11, #0x0000, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movk x11, #0xff00, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2494,10 +2494,10 @@ log_buffer_target:
 				(unsigned long)fresh_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xff00\n\t"
-				"movk x11, #0xff00, lsl #16\n\t"
-				"movk x11, #0xff00, lsl #32\n\t"
-				"movk x11, #0xff00, lsl #48\n\t"
+				"movz x11, #0x5060\n\t"
+				"movk x11, #0xff10, lsl #16\n\t"
+				"movk x11, #0x5060, lsl #32\n\t"
+				"movk x11, #0xff10, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2552,7 +2552,7 @@ log_buffer_success:
 				(unsigned long)fresh_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"mov x11, #-1\n\t"
+				"mov x11, #0xff00007fff00007f\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2575,10 +2575,10 @@ vfs_caches_pre_fail:
 				(unsigned long)failure_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xff00\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
-				"movk x11, #0xff00, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movz x11, #0x5060\n\t"
+				"movk x11, #0xff58, lsl #16\n\t"
+				"movk x11, #0x5060, lsl #32\n\t"
+				"movk x11, #0xff58, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2614,9 +2614,9 @@ vfs_caches_target:
 
 			asm volatile("mov x10, %0\n\t"
 				"movz x11, #0x0000\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
+				"movk x11, #0xff00, lsl #16\n\t"
 				"movk x11, #0x0000, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movk x11, #0xff00, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2650,10 +2650,10 @@ vfs_caches_target:
 				(unsigned long)fresh_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0x00ff\n\t"
-				"movk x11, #0xff00, lsl #16\n\t"
-				"movk x11, #0x00ff, lsl #32\n\t"
-				"movk x11, #0xff00, lsl #48\n\t"
+				"movz x11, #0x1078\n\t"
+				"movk x11, #0xff10, lsl #16\n\t"
+				"movk x11, #0x1078, lsl #32\n\t"
+				"movk x11, #0xff10, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2708,7 +2708,7 @@ vfs_caches_success:
 				(unsigned long)fresh_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"mov x11, #-1\n\t"
+				"mov x11, #0xff00007fff00007f\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2731,10 +2731,10 @@ extable_trap_pre_fail:
 				(unsigned long)failure_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xff00\n\t"
-				"movk x11, #0xffff, lsl #16\n\t"
-				"movk x11, #0xff00, lsl #32\n\t"
-				"movk x11, #0xffff, lsl #48\n\t"
+				"movz x11, #0x5060\n\t"
+				"movk x11, #0xff58, lsl #16\n\t"
+				"movk x11, #0x5060, lsl #32\n\t"
+				"movk x11, #0xff58, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2766,9 +2766,9 @@ extable_sort_target:
 
 		asm volatile("mov x10, %0\n\t"
 			"movz x11, #0x0000\n\t"
-			"movk x11, #0xffff, lsl #16\n\t"
+			"movk x11, #0xff00, lsl #16\n\t"
 			"movk x11, #0x0000, lsl #32\n\t"
-			"movk x11, #0xffff, lsl #48\n\t"
+			"movk x11, #0xff00, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -2800,7 +2800,7 @@ extable_sort_target:
 		if (!fresh_bridge)
 			goto extable_trap_post_fail;
 
-		note10_mm3b8a_diag_bridge = fresh_bridge;
+		note10_mm3b8b1_diag_bridge = fresh_bridge;
 
 		/* GREEN: ET1 completed through trap_init(). */
 		{
@@ -2808,10 +2808,10 @@ extable_sort_target:
 				(unsigned long)fresh_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xff00\n\t"
-				"movk x11, #0xff00, lsl #16\n\t"
-				"movk x11, #0xff00, lsl #32\n\t"
-				"movk x11, #0xff00, lsl #48\n\t"
+				"movz x11, #0x5060\n\t"
+				"movk x11, #0xff10, lsl #16\n\t"
+				"movk x11, #0x5060, lsl #32\n\t"
+				"movk x11, #0xff10, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
 				"add x12, x10, x12\n\t"
@@ -2847,21 +2847,21 @@ extable_trap_success:
 		void *failure_bridge;
 
 		fresh_bridge = READ_ONCE(note10_paging_bridge);
-		failure_bridge = fresh_bridge ? fresh_bridge : note10_mm3b8a_diag_bridge;
+		failure_bridge = fresh_bridge ? fresh_bridge : note10_mm3b8b1_diag_bridge;
 		if (totalram_pages() != 0 || slab_is_available() ||
 		    !irqs_disabled())
-			goto mm3b8a_pre_fail;
+			goto mm3b8b1_pre_fail;
 
 		asm volatile("mrs %0, TPIDR_EL1" : "=r" (tpidr_el1));
 		if (tpidr_el1 != READ_ONCE(__per_cpu_offset[0]))
-			goto mm3b8a_pre_fail;
+			goto mm3b8b1_pre_fail;
 
 		if (!fresh_bridge)
-			goto mm3b8a_pre_fail;
+			goto mm3b8b1_pre_fail;
 
-		note10_mm3b8a_diag_bridge = fresh_bridge;
+		note10_mm3b8b1_diag_bridge = fresh_bridge;
 
-		/* WHITE: exact MM3B8A pre-state passed. */
+		/* WHITE: exact MM3B8B1 pre-state passed. */
 		{
 			register unsigned long bridge_reg asm("x9") =
 				(unsigned long)fresh_bridge;
@@ -2881,10 +2881,10 @@ extable_trap_success:
 				: "x0", "x1", "x8", "x10", "x11", "x12",
 				  "x13", "x14", "cc", "memory");
 		}
-		goto mm3b8a_target;
+		goto mm3b8b1_target;
 
-mm3b8a_pre_fail:
-		/* YELLOW: exact MM3B8A pre-state failed; target is not entered. */
+mm3b8b1_pre_fail:
+		/* YELLOW: exact MM3B8B1 pre-state failed; target is not entered. */
 		{
 			register unsigned long bridge_reg asm("x9") =
 				(unsigned long)failure_bridge;
@@ -2912,7 +2912,7 @@ mm3b8a_pre_fail:
 		}
 		__builtin_unreachable();
 
-mm3b8a_target:
+mm3b8b1_target:
 		;
 	}
 #endif
@@ -2922,10 +2922,10 @@ mm3b8a_target:
 		unsigned long tpidr_el1;
 		void *fresh_bridge;
 
-		/* RED: MM3B8A returned through the entry stop and both outer stops. */
+		/* RED: MM3B8B1 returned through preparation and both outer stops. */
 		{
 			register unsigned long bridge_reg asm("x9") =
-				(unsigned long)note10_mm3b8a_diag_bridge;
+				(unsigned long)note10_mm3b8b1_diag_bridge;
 
 			asm volatile("mov x10, %0\n\t"
 				"movz x11, #0x0000\n\t"
@@ -2948,25 +2948,25 @@ mm3b8a_target:
 
 		if (totalram_pages() != 0 || slab_is_available() ||
 		    !irqs_disabled())
-			goto mm3b8a_post_fail;
+			goto mm3b8b1_post_fail;
 
 		asm volatile("mrs %0, TPIDR_EL1" : "=r" (tpidr_el1));
 		if (tpidr_el1 != READ_ONCE(__per_cpu_offset[0]))
-			goto mm3b8a_post_fail;
+			goto mm3b8b1_post_fail;
 
 		fresh_bridge = READ_ONCE(note10_paging_bridge);
 		if (!fresh_bridge)
-			goto mm3b8a_post_fail;
+			goto mm3b8b1_post_fail;
 
-		/* BLUE: __free_pages_ok() entry/return plumbing completed. */
+		/* GREEN: PFN/zone materialized and preparation entry returned. */
 		{
 			register unsigned long bridge_reg asm("x9") =
 				(unsigned long)fresh_bridge;
 
 			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0x00ff\n\t"
+				"movz x11, #0xff00\n\t"
 				"movk x11, #0xff00, lsl #16\n\t"
-				"movk x11, #0x00ff, lsl #32\n\t"
+				"movk x11, #0xff00, lsl #32\n\t"
 				"movk x11, #0xff00, lsl #48\n\t"
 				"movz x12, #0x0002, lsl #16\n\t"
 				"movk x12, #0xd000\n\t"
@@ -2984,9 +2984,9 @@ mm3b8a_target:
 				: "x0", "x1", "x8", "x10", "x11", "x12",
 				  "x13", "x14", "cc", "memory");
 		}
-		goto mm3b8a_success;
+		goto mm3b8b1_success;
 
-mm3b8a_post_fail:
+mm3b8b1_post_fail:
 		asm volatile("1:\n\t"
 			     "wfe\n\t"
 			     "b 1b\n\t"
@@ -2995,7 +2995,7 @@ mm3b8a_post_fail:
 			     : "memory");
 		__builtin_unreachable();
 
-mm3b8a_success:
+mm3b8b1_success:
 		;
 	}
 #endif

@@ -837,10 +837,10 @@ int __init psci_dt_init(void)
 			(unsigned long)READ_ONCE(note10_paging_bridge);
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0x00ff\n\t"
-			"movk x11, #0xff00, lsl #16\n\t"
-			"movk x11, #0x00ff, lsl #32\n\t"
-			"movk x11, #0xff00, lsl #48\n\t"
+			"movz x11, #0x1078\n\t"
+			"movk x11, #0xff10, lsl #16\n\t"
+			"movk x11, #0x1078, lsl #32\n\t"
+			"movk x11, #0xff10, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"

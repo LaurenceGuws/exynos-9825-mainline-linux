@@ -1439,10 +1439,10 @@ void __init paging_init(void)
 		register unsigned long bridge_reg asm("x9") = (unsigned long)bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0xb000\n\t"
-			"movk x11, #0xffff, lsl #16\n\t"
-			"movk x11, #0xb000, lsl #32\n\t"
-			"movk x11, #0xffff, lsl #48\n\t"
+			"movz x11, #0x3c60\n\t"
+			"movk x11, #0xff58, lsl #16\n\t"
+			"movk x11, #0x3c60, lsl #32\n\t"
+			"movk x11, #0xff58, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
@@ -1472,10 +1472,10 @@ void __init paging_init(void)
 		register unsigned long bridge_reg asm("x9") = (unsigned long)bridge;
 
 		asm volatile("mov x10, %0\n\t"
-			"movz x11, #0x00ff\n\t"
-			"movk x11, #0xffc0, lsl #16\n\t"
-			"movk x11, #0x00ff, lsl #32\n\t"
-			"movk x11, #0xffc0, lsl #48\n\t"
+			"movz x11, #0x1078\n\t"
+			"movk x11, #0xff46, lsl #16\n\t"
+			"movk x11, #0x1078, lsl #32\n\t"
+			"movk x11, #0xff46, lsl #48\n\t"
 			"movz x12, #0x0002, lsl #16\n\t"
 			"movk x12, #0xd000\n\t"
 			"add x12, x10, x12\n\t"
