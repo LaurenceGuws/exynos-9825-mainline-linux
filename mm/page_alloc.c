@@ -1309,7 +1309,7 @@ static inline void pgalloc_tag_sub_pages(struct alloc_tag *tag, unsigned int nr)
 
 #endif /* CONFIG_MEM_ALLOC_PROFILING */
 
-static bool note10_mm3b8b1_prepare_stop = true;
+static bool note10_mm3b8b2_prepare_stop = true;
 
 static __always_inline bool __free_pages_prepare(struct page *page,
 		unsigned int order, fpi_t fpi_flags)
@@ -1320,9 +1320,6 @@ static __always_inline bool __free_pages_prepare(struct page *page,
 	bool compound;
 	struct folio *folio;
 
-	if (READ_ONCE(note10_mm3b8b1_prepare_stop))
-		return false;
-
 	bad = 0;
 	skip_kasan_poison = should_skip_kasan_poison(page);
 	init = want_init_on_free();
@@ -1331,6 +1328,9 @@ static __always_inline bool __free_pages_prepare(struct page *page,
 
 	if (fpi_flags & FPI_PREPARED)
 		return true;
+
+	if (READ_ONCE(note10_mm3b8b2_prepare_stop))
+		return false;
 
 	VM_BUG_ON_PAGE(PageTail(page), page);
 
