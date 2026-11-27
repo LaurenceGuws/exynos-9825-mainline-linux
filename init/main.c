@@ -115,6 +115,8 @@
 #include <asm/sections.h>
 #include <asm/cacheflush.h>
 #ifdef CONFIG_ARM64
+#include <linux/arm-smccc.h>
+#include <asm/hypervisor.h>
 #include <asm/mmu.h>
 #endif
 
@@ -1663,6 +1665,16 @@ per_cpu_areas_success:
 	}
 #endif
 
+#ifdef CONFIG_ARM64
+	/*
+	 * Reject optional KVM implementation discovery before its unbounded
+	 * firmware-supplied count can reach the allocation and iteration.
+	 * Preserve the existing nonpass marker; do not modify the bitmap.
+	 */
+	if (kvm_arm_hyp_service_available(ARM_SMCCC_KVM_FUNC_DISCOVER_IMPL_VER) &&
+	    kvm_arm_hyp_service_available(ARM_SMCCC_KVM_FUNC_DISCOVER_IMPL_CPUS))
+		goto per_cpu_areas_fail;
+#endif
 	smp_prepare_boot_cpu();	/* arch-specific boot-cpu hooks */
 #ifdef CONFIG_ARM64
 	/*
