@@ -1309,7 +1309,7 @@ static inline void pgalloc_tag_sub_pages(struct alloc_tag *tag, unsigned int nr)
 
 #endif /* CONFIG_MEM_ALLOC_PROFILING */
 
-static bool note10_mm3b8b3_prepare_stop = true;
+static bool note10_mm3b8b4_prepare_stop = true;
 
 static __always_inline bool __free_pages_prepare(struct page *page,
 		unsigned int order, fpi_t fpi_flags)
@@ -1337,9 +1337,6 @@ static __always_inline bool __free_pages_prepare(struct page *page,
 	if (memcg_kmem_online() && PageMemcgKmem(page))
 		__memcg_kmem_uncharge_page(page, order);
 
-	if (READ_ONCE(note10_mm3b8b3_prepare_stop))
-		return false;
-
 	/*
 	 * In rare cases, when truncation or holepunching raced with
 	 * munlock after VM_LOCKED was cleared, Mlocked may still be
@@ -1353,6 +1350,9 @@ static __always_inline bool __free_pages_prepare(struct page *page,
 		zone_stat_mod_folio(folio, NR_MLOCK, -nr_pages);
 		count_vm_events(UNEVICTABLE_PGCLEARED, nr_pages);
 	}
+
+	if (READ_ONCE(note10_mm3b8b4_prepare_stop))
+		return false;
 
 	if (unlikely(PageHWPoison(page)) && !order) {
 		/* Do not let hwpoison pages hit pcplists/buddy */
