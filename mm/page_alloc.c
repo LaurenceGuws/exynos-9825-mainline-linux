@@ -1309,7 +1309,7 @@ static inline void pgalloc_tag_sub_pages(struct alloc_tag *tag, unsigned int nr)
 
 #endif /* CONFIG_MEM_ALLOC_PROFILING */
 
-static bool note10_mm3b8b4_prepare_stop = true;
+static bool note10_mm3b8c1_prepare_stop = true;
 
 static __always_inline bool __free_pages_prepare(struct page *page,
 		unsigned int order, fpi_t fpi_flags)
@@ -1351,9 +1351,6 @@ static __always_inline bool __free_pages_prepare(struct page *page,
 		count_vm_events(UNEVICTABLE_PGCLEARED, nr_pages);
 	}
 
-	if (READ_ONCE(note10_mm3b8b4_prepare_stop))
-		return false;
-
 	if (unlikely(PageHWPoison(page)) && !order) {
 		/* Do not let hwpoison pages hit pcplists/buddy */
 		reset_page_owner(page, order);
@@ -1368,6 +1365,9 @@ static __always_inline bool __free_pages_prepare(struct page *page,
 		clear_page_tag_ref(page);
 		return false;
 	}
+
+	if (READ_ONCE(note10_mm3b8c1_prepare_stop))
+		return false;
 
 	VM_BUG_ON_PAGE(compound && compound_order(page) != order, page);
 
