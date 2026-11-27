@@ -1641,6 +1641,14 @@ static __always_inline bool __free_pages_prepare(struct page *page,
 			(page + i)->flags.f &= ~PAGE_FLAGS_CHECK_AT_PREP;
 		}
 	}
+	if (folio_test_anon(folio)) {
+		mod_mthp_stat(order, MTHP_STAT_NR_ANON, -1);
+		folio->mapping = NULL;
+	}
+	if (unlikely(page_has_type(page)))
+		/* Reset the page_type (which overlays _mapcount) */
+		page->page_type = UINT_MAX;
+
 #ifdef CONFIG_ARM64
 	if (active) {
 		if (!READ_ONCE(note10_mm3b8c2_prepare_stop) ||
@@ -1658,14 +1666,6 @@ static __always_inline bool __free_pages_prepare(struct page *page,
 #endif
 	if (READ_ONCE(note10_mm3b8c2_prepare_stop))
 		return false;
-
-	if (folio_test_anon(folio)) {
-		mod_mthp_stat(order, MTHP_STAT_NR_ANON, -1);
-		folio->mapping = NULL;
-	}
-	if (unlikely(page_has_type(page)))
-		/* Reset the page_type (which overlays _mapcount) */
-		page->page_type = UINT_MAX;
 
 	if (is_check_pages_enabled()) {
 		if (free_page_is_bad(page))
