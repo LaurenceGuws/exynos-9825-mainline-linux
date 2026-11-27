@@ -32,6 +32,7 @@
 #include <linux/vmstat.h>
 #include <linux/kexec_handover.h>
 #include <linux/hugetlb.h>
+#include <linux/note10_mm3b8c.h>
 #include "internal.h"
 #include "slab.h"
 #include "shuffle.h"
@@ -2479,7 +2480,11 @@ void *__init alloc_large_system_hash(const char *tablename,
 
 void __init memblock_free_pages(unsigned long pfn, unsigned int order)
 {
-	struct page *page = pfn_to_page(pfn);
+	struct page *page;
+
+	if (note10_c_active())
+		note10_c_bind(pfn, order);
+	page = pfn_to_page(pfn);
 
 	if (IS_ENABLED(CONFIG_DEFERRED_STRUCT_PAGE_INIT)) {
 		int nid = early_pfn_to_nid(pfn);
@@ -2779,7 +2784,8 @@ void __init mm_core_init(void)
 	memblock_free_all();
 	if (READ_ONCE(note10_mm3b8b1_outer_stop))
 		return;
-
+	if (note10_c_active())
+		note10_c_fail(NOTE10_C_PROTOCOL);
 	mem_init();
 	kmem_cache_init();
 	/*

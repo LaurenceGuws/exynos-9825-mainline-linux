@@ -54,6 +54,7 @@
 #include <linux/delayacct.h>
 #include <linux/cacheinfo.h>
 #include <linux/pgalloc_tag.h>
+#include <linux/note10_mm3b8c.h>
 #include <asm/div64.h>
 #include "internal.h"
 #include "shuffle.h"
@@ -1069,12 +1070,243 @@ static const char *page_bad_reason(struct page *page, unsigned long flags)
 	return bad_reason;
 }
 
+#ifdef CONFIG_ARM64
+struct note10_c_witness note10_c_witness;
+
+static __always_inline void note10_c_state_set(enum note10_c_state state)
+{
+	barrier();
+	WRITE_ONCE(note10_c_witness.state, state);
+	barrier();
+}
+
+static __always_inline bool note10_c_state_is(enum note10_c_state state)
+{
+	return READ_ONCE(note10_c_witness.state) == state;
+}
+
+static __always_inline bool note10_c_token(unsigned long pfn,
+					   unsigned int order)
+{
+	return READ_ONCE(note10_c_witness.pfn) == pfn &&
+	       READ_ONCE(note10_c_witness.order) == order;
+}
+
+static __always_inline bool note10_c_bridge_shape(void *bridge)
+{
+	unsigned long addr = (unsigned long)bridge;
+
+	return addr && IS_ALIGNED(addr, 8) && addr <= ULONG_MAX - 0x2d000;
+}
+
+static __always_inline void __noreturn note10_c_hold(void)
+{
+	asm volatile("dsb sy\n\t"
+		     "1: wfe\n\t"
+		     "b 1b\n\t"
+		     : : : "memory");
+	__builtin_unreachable();
+}
+
+/*
+ * 72 stripes per row, 32 rows. One pair is 20+20 pixels, 160 bytes.
+ * No calls or framebuffer reads. Both colour operands are opaque ARGB pairs.
+ */
+static __always_inline void __noreturn note10_c_pattern(void *bridge,
+							u64 first, u64 second)
+{
+	asm volatile("mov x10, %[bridge]\n\t"
+		     "mov x11, %[first]\n\t"
+		     "mov x13, %[second]\n\t"
+		     "mov x12, #1152\n\t"
+		     "1: mov x14, #10\n\t"
+		     "2: str x11, [x10], #8\n\t"
+		     "subs x14, x14, #1\n\t"
+		     "b.ne 2b\n\t"
+		     "mov x14, #10\n\t"
+		     "3: str x13, [x10], #8\n\t"
+		     "subs x14, x14, #1\n\t"
+		     "b.ne 3b\n\t"
+		     "subs x12, x12, #1\n\t"
+		     "b.ne 1b\n\t"
+		     "dsb sy\n\t"
+		     "4: wfe\n\t"
+		     "b 4b\n\t"
+		     :
+		     : [bridge] "r" (bridge), [first] "r" (first),
+		       [second] "r" (second)
+		     : "x10", "x11", "x12", "x13", "x14", "cc", "memory");
+	__builtin_unreachable();
+}
+
+void __noreturn note10_c_fail(enum note10_c_failure failure)
+{
+	void *bridge = READ_ONCE(note10_c_witness.bridge);
+	u64 second = 0xffffffffffffffffULL;
+
+	/*
+	 * The admitted boot proves the captured fixmap bridge's mapping and
+	 * lifetime. A shape check is not a page-table or corruption check.
+	 */
+	note10_c_state_set(NOTE10_C_FAILED);
+	if (!note10_c_bridge_shape(bridge))
+		note10_c_hold();
+	if (failure == NOTE10_C_MISSING)
+		second = 0xff0000ffff0000ffULL;
+	else if (failure == NOTE10_C_VALIDATION)
+		second = 0xffffff00ffffff00ULL;
+	note10_c_pattern(bridge, 0xffff0000ffff0000ULL, second);
+}
+
+void note10_c_begin(void *bridge)
+{
+	BUILD_BUG_ON(sizeof(note10_c_witness) > 64);
+
+	/* Do not use a possibly unqualified saved bridge on failed activation. */
+	if (!note10_c_state_is(NOTE10_C_OFF) || !note10_c_token(0, 0) ||
+	    READ_ONCE(note10_c_witness.bridge) ||
+	    READ_ONCE(note10_c_witness.seen_any) ||
+	    READ_ONCE(note10_c_witness.seen_tail) ||
+	    !note10_c_bridge_shape(bridge))
+		note10_c_hold();
+
+	WRITE_ONCE(note10_c_witness.bridge, bridge);
+	note10_c_state_set(NOTE10_C_READY);
+}
+
+void note10_c_arm(unsigned long pfn, unsigned int order, unsigned long end)
+{
+	unsigned long nr;
+
+	if (!note10_c_state_is(NOTE10_C_READY) || !note10_c_token(0, 0) ||
+	    order > MAX_PAGE_ORDER || pfn >= end)
+		note10_c_fail(NOTE10_C_PROTOCOL);
+
+	nr = 1UL << order;
+	if (!IS_ALIGNED(pfn, nr) || nr > end - pfn)
+		note10_c_fail(NOTE10_C_PROTOCOL);
+	WRITE_ONCE(note10_c_witness.pfn, pfn);
+	WRITE_ONCE(note10_c_witness.order, order);
+	note10_c_state_set(NOTE10_C_ARMED);
+}
+
+/*
+ * The selected memblock range and its stable vmemmap/pgdat backing must
+ * already be independently qualified. The reads below test identity,
+ * not the validity of arbitrary mappings or pointers.
+ */
+void note10_c_bind(unsigned long pfn, unsigned int order)
+{
+	unsigned long nr, delta, limit, span, start, i;
+	struct pglist_data *pgdat;
+	struct zone *zone;
+	struct page *page, *q;
+	memdesc_flags_t flags;
+	int nid, zid;
+
+	if (!note10_c_state_is(NOTE10_C_ARMED) ||
+	    !note10_c_token(pfn, order) || order > MAX_PAGE_ORDER ||
+	    pfn < PHYS_PFN_OFFSET)
+		note10_c_fail(NOTE10_C_PROTOCOL);
+
+	nr = 1UL << order;
+	delta = pfn - PHYS_PFN_OFFSET;
+	limit = (VMEMMAP_END - VMEMMAP_START) / sizeof(struct page);
+	if (!IS_ALIGNED(pfn, nr) || delta >= limit || nr > limit - delta ||
+	    pfn > ULONG_MAX - nr)
+		note10_c_fail(NOTE10_C_PROTOCOL);
+	page = pfn_to_page(pfn);
+	if ((unsigned long)page != VMEMMAP_START + delta * sizeof(*page) ||
+	    !IS_ALIGNED((unsigned long)page, sizeof(*page)))
+		note10_c_fail(NOTE10_C_PROTOCOL);
+
+	flags.f = READ_ONCE(page->flags.f);
+	nid = memdesc_nid(flags);
+	zid = memdesc_zonenum(flags);
+	if (nid < 0 || nid >= MAX_NUMNODES || !node_online(nid) ||
+	    !node_state(nid, N_MEMORY) || zid < 0 || zid >= MAX_NR_ZONES)
+		note10_c_fail(NOTE10_C_PROTOCOL);
+
+	pgdat = READ_ONCE(NODE_DATA(nid));
+	if (!pgdat || pgdat->node_id != nid || zid >= pgdat->nr_zones)
+		note10_c_fail(NOTE10_C_PROTOCOL);
+	zone = &pgdat->node_zones[zid];
+	start = READ_ONCE(zone->zone_start_pfn);
+	span = READ_ONCE(zone->spanned_pages);
+	if (zone->zone_pgdat != pgdat || !READ_ONCE(zone->present_pages) ||
+	    pfn < start || nr > span || pfn - start > span - nr)
+		note10_c_fail(NOTE10_C_PROTOCOL);
+
+	for (i = 0, q = page; i < nr; i++, q++) {
+		flags.f = READ_ONCE(q->flags.f);
+		if (flags.f & BIT(PG_head) ||
+		    READ_ONCE(q->lru.next) != &q->lru ||
+		    READ_ONCE(q->lru.prev) != &q->lru ||
+		    memdesc_nid(flags) != nid || memdesc_zonenum(flags) != zid)
+			note10_c_fail(NOTE10_C_PROTOCOL);
+	}
+	note10_c_state_set(NOTE10_C_CORE);
+}
+
+void note10_c_consume(unsigned long pfn, unsigned int order)
+{
+	unsigned int state = READ_ONCE(note10_c_witness.state);
+
+	if (!note10_c_token(pfn, order))
+		note10_c_fail(NOTE10_C_PROTOCOL);
+	if (state == NOTE10_C_ARMED || state == NOTE10_C_CORE ||
+	    state == NOTE10_C_ENTERED)
+		note10_c_fail(NOTE10_C_MISSING);
+	if (state != NOTE10_C_COMPLETE)
+		note10_c_fail(NOTE10_C_PROTOCOL);
+
+	WRITE_ONCE(note10_c_witness.seen_any, true);
+	WRITE_ONCE(note10_c_witness.pfn, 0);
+	WRITE_ONCE(note10_c_witness.order, 0);
+	note10_c_state_set(NOTE10_C_READY);
+}
+
+void note10_c_done(unsigned long pages)
+{
+	if (!note10_c_state_is(NOTE10_C_READY) || !note10_c_token(0, 0) ||
+	    !pages || !READ_ONCE(note10_c_witness.seen_any) ||
+	    !READ_ONCE(note10_c_witness.seen_tail))
+		note10_c_fail(NOTE10_C_PROTOCOL);
+	note10_c_state_set(NOTE10_C_DONE);
+}
+
+void __noreturn note10_c_publish(void *bridge)
+{
+	if (!note10_c_state_is(NOTE10_C_DONE) || !note10_c_token(0, 0) ||
+	    !READ_ONCE(note10_c_witness.seen_any) ||
+	    !READ_ONCE(note10_c_witness.seen_tail) ||
+	    !note10_c_bridge_shape(bridge) ||
+	    bridge != READ_ONCE(note10_c_witness.bridge))
+		note10_c_fail(NOTE10_C_PROTOCOL);
+
+	note10_c_pattern(bridge, 0xff00ff00ff00ff00ULL,
+			 0xff0000ffff0000ffULL);
+}
+
+static __always_inline void note10_c_require_page(struct page *page,
+						  unsigned int order,
+						  enum note10_c_state state)
+{
+	if (!note10_c_state_is(state) ||
+	    !note10_c_token(page_to_pfn(page), order) ||
+	    page != pfn_to_page(READ_ONCE(note10_c_witness.pfn)))
+		note10_c_fail(NOTE10_C_PROTOCOL);
+}
+#endif /* CONFIG_ARM64 */
+
 static inline bool free_page_is_bad(struct page *page)
 {
 	if (likely(page_expected_state(page, PAGE_FLAGS_CHECK_AT_FREE)))
 		return false;
 
 	/* Something has gone sideways, find it */
+	if (note10_c_active())
+		note10_c_fail(NOTE10_C_VALIDATION);
 	bad_page(page, page_bad_reason(page, PAGE_FLAGS_CHECK_AT_FREE));
 	return true;
 }
@@ -1309,22 +1541,38 @@ static inline void pgalloc_tag_sub_pages(struct alloc_tag *tag, unsigned int nr)
 
 #endif /* CONFIG_MEM_ALLOC_PROFILING */
 
-static bool note10_mm3b8c1_prepare_stop = true;
+static bool note10_mm3b8c2_prepare_stop = true;
 
 static __always_inline bool __free_pages_prepare(struct page *page,
-		unsigned int order, fpi_t fpi_flags)
+		unsigned int order, fpi_t fpi_flags, bool owner)
 {
 	int bad;
 	bool skip_kasan_poison;
 	bool init;
 	bool compound;
 	struct folio *folio;
+#ifdef CONFIG_ARM64
+	bool active = note10_c_active();
+
+	if (active) {
+		if (!owner || fpi_flags != FPI_TO_TAIL)
+			note10_c_fail(NOTE10_C_PROTOCOL);
+		note10_c_require_page(page, order, NOTE10_C_CORE);
+	}
+#endif
 
 	bad = 0;
 	skip_kasan_poison = should_skip_kasan_poison(page);
 	init = want_init_on_free();
 	compound = PageCompound(page);
 	folio = page_folio(page);
+#ifdef CONFIG_ARM64
+	if (active) {
+		if (compound || &folio->page != page)
+			note10_c_fail(NOTE10_C_PROTOCOL);
+		note10_c_state_set(NOTE10_C_ENTERED);
+	}
+#endif
 
 	if (fpi_flags & FPI_PREPARED)
 		return true;
@@ -1366,9 +1614,6 @@ static __always_inline bool __free_pages_prepare(struct page *page,
 		return false;
 	}
 
-	if (READ_ONCE(note10_mm3b8c1_prepare_stop))
-		return false;
-
 	VM_BUG_ON_PAGE(compound && compound_order(page) != order, page);
 
 	/*
@@ -1396,6 +1641,24 @@ static __always_inline bool __free_pages_prepare(struct page *page,
 			(page + i)->flags.f &= ~PAGE_FLAGS_CHECK_AT_PREP;
 		}
 	}
+#ifdef CONFIG_ARM64
+	if (active) {
+		if (!READ_ONCE(note10_mm3b8c2_prepare_stop) ||
+		    !owner || fpi_flags != FPI_TO_TAIL ||
+		    compound || &folio->page != page)
+			note10_c_fail(NOTE10_C_PROTOCOL);
+		note10_c_require_page(page, order, NOTE10_C_ENTERED);
+		if (bad)
+			note10_c_fail(NOTE10_C_VALIDATION);
+		if (order)
+			WRITE_ONCE(note10_c_witness.seen_tail, true);
+		note10_c_state_set(NOTE10_C_COMPLETE);
+		return false;
+	}
+#endif
+	if (READ_ONCE(note10_mm3b8c2_prepare_stop))
+		return false;
+
 	if (folio_test_anon(folio)) {
 		mod_mthp_stat(order, MTHP_STAT_NR_ANON, -1);
 		folio->mapping = NULL;
@@ -1459,7 +1722,7 @@ static __always_inline bool __free_pages_prepare(struct page *page,
 
 bool free_pages_prepare(struct page *page, unsigned int order)
 {
-	return __free_pages_prepare(page, order, FPI_NONE);
+	return __free_pages_prepare(page, order, FPI_NONE, false);
 }
 
 /*
@@ -1589,21 +1852,40 @@ static void free_one_page(struct zone *zone, struct page *page,
 static void __free_pages_ok(struct page *page, unsigned int order,
 			    fpi_t fpi_flags)
 {
-	unsigned long pfn = page_to_pfn(page);
-	struct zone *zone = page_zone(page);
+	unsigned long pfn;
+	struct zone *zone;
+
+#ifdef CONFIG_ARM64
+	if (note10_c_active()) {
+		if (fpi_flags != FPI_TO_TAIL)
+			note10_c_fail(NOTE10_C_PROTOCOL);
+		note10_c_require_page(page, order, NOTE10_C_CORE);
+	}
+#endif
+	pfn = page_to_pfn(page);
+	zone = page_zone(page);
 
 	/* Force the exact production values before the preparation stop. */
 	asm volatile("" :: "r" (pfn), "r" (zone) : "memory");
-	if (__free_pages_prepare(page, order, fpi_flags))
+	if (__free_pages_prepare(page, order, fpi_flags, true))
 		free_one_page(zone, page, pfn, order, fpi_flags);
 }
 
 void __meminit __free_pages_core(struct page *page, unsigned int order,
 		enum meminit_context context)
 {
-	unsigned int nr_pages = 1 << order;
+	unsigned int nr_pages;
 	struct page *p = page;
 	unsigned int loop;
+
+#ifdef CONFIG_ARM64
+	if (note10_c_active()) {
+		if (context != MEMINIT_EARLY || order > MAX_PAGE_ORDER)
+			note10_c_fail(NOTE10_C_PROTOCOL);
+		note10_c_require_page(page, order, NOTE10_C_CORE);
+	}
+#endif
+	nr_pages = 1 << order;
 
 	/*
 	 * When initializing the memmap, __init_single_page() sets the refcount
@@ -2960,7 +3242,7 @@ static void __free_frozen_pages(struct page *page, unsigned int order,
 		return;
 	}
 
-	if (!__free_pages_prepare(page, order, fpi_flags))
+	if (!__free_pages_prepare(page, order, fpi_flags, false))
 		return;
 
 	/*
@@ -3021,7 +3303,7 @@ void free_unref_folios(struct folio_batch *folios)
 		unsigned long pfn = folio_pfn(folio);
 		unsigned int order = folio_order(folio);
 
-		if (!__free_pages_prepare(&folio->page, order, FPI_NONE))
+		if (!__free_pages_prepare(&folio->page, order, FPI_NONE, false))
 			continue;
 		/*
 		 * Free orders not handled on the PCP directly to the

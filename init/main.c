@@ -28,6 +28,7 @@
 #include <linux/init.h>
 #include <linux/initrd.h>
 #include <linux/memblock.h>
+#include <linux/note10_mm3b8c.h>
 #include <linux/acpi.h>
 #include <linux/bootconfig.h>
 #include <linux/console.h>
@@ -991,7 +992,7 @@ void start_kernel(void)
 	char *note10_lb1_pre_log_buf = NULL;
 	void *note10_vfs1_diag_bridge = NULL;
 	void *note10_et1_diag_bridge = NULL;
-	void *note10_mm3b8c1_diag_bridge = NULL;
+	void *note10_mm3b8c2_diag_bridge = NULL;
 
 	/*
 	 * Note10 bring-up diagnostic: prove actual start_kernel entry after
@@ -2800,7 +2801,7 @@ extable_sort_target:
 		if (!fresh_bridge)
 			goto extable_trap_post_fail;
 
-		note10_mm3b8c1_diag_bridge = fresh_bridge;
+		note10_mm3b8c2_diag_bridge = fresh_bridge;
 
 		/* GREEN: ET1 completed through trap_init(). */
 		{
@@ -2847,21 +2848,23 @@ extable_trap_success:
 		void *failure_bridge;
 
 		fresh_bridge = READ_ONCE(note10_paging_bridge);
-		failure_bridge = fresh_bridge ? fresh_bridge : note10_mm3b8c1_diag_bridge;
+		failure_bridge = fresh_bridge ? fresh_bridge : note10_mm3b8c2_diag_bridge;
 		if (totalram_pages() != 0 || slab_is_available() ||
 		    !irqs_disabled())
-			goto mm3b8c1_pre_fail;
+			goto mm3b8c2_pre_fail;
 
 		asm volatile("mrs %0, TPIDR_EL1" : "=r" (tpidr_el1));
 		if (tpidr_el1 != READ_ONCE(__per_cpu_offset[0]))
-			goto mm3b8c1_pre_fail;
+			goto mm3b8c2_pre_fail;
 
 		if (!fresh_bridge)
-			goto mm3b8c1_pre_fail;
+			goto mm3b8c2_pre_fail;
 
-		note10_mm3b8c1_diag_bridge = fresh_bridge;
+		note10_mm3b8c2_diag_bridge = fresh_bridge;
 
-		/* WHITE: exact MM3B8C1 pre-state passed. */
+		note10_c_begin(fresh_bridge);
+
+		/* WHITE: exact MM3B8C2 pre-state passed. */
 		{
 			register unsigned long bridge_reg asm("x9") =
 				(unsigned long)fresh_bridge;
@@ -2881,10 +2884,10 @@ extable_trap_success:
 				: "x0", "x1", "x8", "x10", "x11", "x12",
 				  "x13", "x14", "cc", "memory");
 		}
-		goto mm3b8c1_target;
+		goto mm3b8c2_target;
 
-mm3b8c1_pre_fail:
-		/* YELLOW: exact MM3B8C1 pre-state failed; target is not entered. */
+mm3b8c2_pre_fail:
+		/* YELLOW: exact MM3B8C2 pre-state failed; target is not entered. */
 		{
 			register unsigned long bridge_reg asm("x9") =
 				(unsigned long)failure_bridge;
@@ -2912,7 +2915,7 @@ mm3b8c1_pre_fail:
 		}
 		__builtin_unreachable();
 
-mm3b8c1_target:
+mm3b8c2_target:
 		;
 	}
 #endif
@@ -2922,10 +2925,10 @@ mm3b8c1_target:
 		unsigned long tpidr_el1;
 		void *fresh_bridge;
 
-		/* RED: MM3B8C1 returned through preparation and both outer stops. */
+		/* RED: MM3B8C2 returned through preparation and both outer stops. */
 		{
 			register unsigned long bridge_reg asm("x9") =
-				(unsigned long)note10_mm3b8c1_diag_bridge;
+				(unsigned long)note10_mm3b8c2_diag_bridge;
 
 			asm volatile("mov x10, %0\n\t"
 				"movz x11, #0x0000\n\t"
@@ -2948,45 +2951,20 @@ mm3b8c1_target:
 
 		if (totalram_pages() != 0 || slab_is_available() ||
 		    !irqs_disabled())
-			goto mm3b8c1_post_fail;
+			goto mm3b8c2_post_fail;
 
 		asm volatile("mrs %0, TPIDR_EL1" : "=r" (tpidr_el1));
 		if (tpidr_el1 != READ_ONCE(__per_cpu_offset[0]))
-			goto mm3b8c1_post_fail;
+			goto mm3b8c2_post_fail;
 
 		fresh_bridge = READ_ONCE(note10_paging_bridge);
 		if (!fresh_bridge)
-			goto mm3b8c1_post_fail;
+			goto mm3b8c2_post_fail;
 
-		/* GREEN: preparation prefix through HWPoison conditional completed. */
-		{
-			register unsigned long bridge_reg asm("x9") =
-				(unsigned long)fresh_bridge;
+		/* Only DONE and the public postchecks can paint the pass pattern. */
+		note10_c_publish(fresh_bridge);
 
-			asm volatile("mov x10, %0\n\t"
-				"movz x11, #0xff00\n\t"
-				"movk x11, #0xff00, lsl #16\n\t"
-				"movk x11, #0xff00, lsl #32\n\t"
-				"movk x11, #0xff00, lsl #48\n\t"
-				"movz x12, #0x0002, lsl #16\n\t"
-				"movk x12, #0xd000\n\t"
-				"add x12, x10, x12\n\t"
-				"1:\n\t"
-				"str x11, [x10], #8\n\t"
-				"cmp x10, x12\n\t"
-				"b.lo 1b\n\t"
-				"dsb sy\n\t"
-				"2:\n\t"
-				"wfe\n\t"
-				"b 2b\n\t"
-				:
-				: "r" (bridge_reg)
-				: "x0", "x1", "x8", "x10", "x11", "x12",
-				  "x13", "x14", "cc", "memory");
-		}
-		goto mm3b8c1_success;
-
-mm3b8c1_post_fail:
+mm3b8c2_post_fail:
 		asm volatile("1:\n\t"
 			     "wfe\n\t"
 			     "b 1b\n\t"
@@ -2995,8 +2973,6 @@ mm3b8c1_post_fail:
 			     : "memory");
 		__builtin_unreachable();
 
-mm3b8c1_success:
-		;
 	}
 #endif
 	maple_tree_init();

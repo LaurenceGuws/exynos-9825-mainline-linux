@@ -18,6 +18,7 @@
 #include <linux/memblock.h>
 #include <linux/mutex.h>
 #include <linux/string_helpers.h>
+#include <linux/note10_mm3b8c.h>
 
 #ifdef CONFIG_KEXEC_HANDOVER
 #include <linux/libfdt.h>
@@ -2251,7 +2252,11 @@ static void __init __free_pages_memory(unsigned long start, unsigned long end)
 		while (start + (1UL << order) > end)
 			order--;
 
+		if (note10_c_active())
+			note10_c_arm(start, order, end);
 		memblock_free_pages(start, order);
+		if (note10_c_active())
+			note10_c_consume(start, order);
 
 		start += (1UL << order);
 	}
@@ -2406,11 +2411,15 @@ void __init memblock_free_all(void)
 	memblock_clear_kho_scratch_only();
 	pages = free_low_memory_core_early();
 	if (READ_ONCE(note10_mm3b8b1_memblock_stop)) {
+		if (note10_c_active())
+			note10_c_done(pages);
 		if (!pages)
 			for (;;)
 				cpu_relax();
 		return;
 	}
+	if (note10_c_active())
+		note10_c_fail(NOTE10_C_PROTOCOL);
 
 	totalram_pages_add(pages);
 }
