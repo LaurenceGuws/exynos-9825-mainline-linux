@@ -1649,6 +1649,13 @@ static __always_inline bool __free_pages_prepare(struct page *page,
 		/* Reset the page_type (which overlays _mapcount) */
 		page->page_type = UINT_MAX;
 
+	if (is_check_pages_enabled()) {
+		if (free_page_is_bad(page))
+			bad++;
+		if (bad)
+			return false;
+	}
+
 #ifdef CONFIG_ARM64
 	if (active) {
 		if (!READ_ONCE(note10_mm3b8c2_prepare_stop) ||
@@ -1666,13 +1673,6 @@ static __always_inline bool __free_pages_prepare(struct page *page,
 #endif
 	if (READ_ONCE(note10_mm3b8c2_prepare_stop))
 		return false;
-
-	if (is_check_pages_enabled()) {
-		if (free_page_is_bad(page))
-			bad++;
-		if (bad)
-			return false;
-	}
 
 	page_cpupid_reset_last(page);
 	page->flags.f &= ~PAGE_FLAGS_CHECK_AT_PREP;
