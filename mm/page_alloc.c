@@ -1551,8 +1551,8 @@ static __always_inline bool __free_pages_prepare(struct page *page,
 	bool init;
 	bool compound;
 	struct folio *folio;
-#ifdef CONFIG_ARM64
 	bool active = note10_c_active();
+#ifdef CONFIG_ARM64
 
 	if (active) {
 		if (!owner || fpi_flags != FPI_TO_TAIL)
@@ -1665,13 +1665,9 @@ static __always_inline bool __free_pages_prepare(struct page *page,
 		note10_c_require_page(page, order, NOTE10_C_ENTERED);
 		if (bad)
 			note10_c_fail(NOTE10_C_VALIDATION);
-		if (order)
-			WRITE_ONCE(note10_c_witness.seen_tail, true);
-		note10_c_state_set(NOTE10_C_COMPLETE);
-		return false;
 	}
 #endif
-	if (READ_ONCE(note10_mm3b8c2_prepare_stop))
+	if (!active && READ_ONCE(note10_mm3b8c2_prepare_stop))
 		return false;
 
 	page_cpupid_reset_last(page);
@@ -1705,6 +1701,14 @@ static __always_inline bool __free_pages_prepare(struct page *page,
 		if (kasan_has_integrated_init())
 			init = false;
 	}
+#ifdef CONFIG_ARM64
+	if (active) {
+		if (order)
+			WRITE_ONCE(note10_c_witness.seen_tail, true);
+		note10_c_state_set(NOTE10_C_COMPLETE);
+		return false;
+	}
+#endif
 	if (init)
 		clear_highpages_kasan_tagged(page, 1 << order);
 
